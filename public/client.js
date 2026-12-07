@@ -663,7 +663,31 @@
     }
   });
 
+  function scrollMessagesToBottom() {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function updateAppHeight() {
+    const height = window.visualViewport
+      ? window.visualViewport.height
+      : window.innerHeight;
+    document.documentElement.style.setProperty('--app-height', `${height}px`);
+    if (chatState === 'connected') {
+      scrollMessagesToBottom();
+    }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', updateAppHeight);
+    window.visualViewport.addEventListener('scroll', updateAppHeight);
+  }
+  window.addEventListener('resize', updateAppHeight);
+
   messageInput.addEventListener('input', updateTypingSignal);
+  messageInput.addEventListener('focus', () => {
+    scrollMessagesToBottom();
+    setTimeout(scrollMessagesToBottom, 150);
+  });
 
   chatForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -794,6 +818,7 @@
     }
   });
 
+  updateAppHeight();
   initTheme();
   initSound();
   initRulesGate();

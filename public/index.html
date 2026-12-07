@@ -283,22 +283,29 @@
               <button id="next-btn" type="button" class="btn btn-next">
                 Next
               </button>
-              <div class="chat-secondary-tools">
-                <button
-                  id="emoji-btn"
-                  type="button"
-                  class="btn btn-tool"
-                  aria-label="Insert emoji"
-                  aria-expanded="false"
-                  title="Insert emoji"
+              <button
+                id="emoji-btn"
+                type="button"
+                class="btn btn-tool"
+                aria-label="Insert emoji"
+                aria-expanded="false"
+                title="Insert emoji"
+                disabled
+              >
+                😊
+              </button>
+              <div class="input-with-icebreaker">
+                <input
+                  id="message-input"
+                  type="text"
+                  maxlength="2000"
+                  placeholder="Type a message..."
                   disabled
-                >
-                  😊
-                </button>
+                />
                 <button
                   id="icebreaker-btn"
                   type="button"
-                  class="btn btn-tool"
+                  class="btn btn-tool btn-icebreaker-inline"
                   aria-label="Insert random icebreaker question"
                   title="Insert a random icebreaker"
                   disabled
@@ -306,13 +313,6 @@
                   🎲
                 </button>
               </div>
-              <input
-                id="message-input"
-                type="text"
-                maxlength="2000"
-                placeholder="Type a message..."
-                disabled
-              />
               <button id="send-btn" type="submit" class="btn btn-primary" disabled>
                 Send
               </button>
