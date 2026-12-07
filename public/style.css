@@ -393,6 +393,17 @@ body {
   width: 100%;
   font-size: 16px;
   padding: 12px 44px 12px 14px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#message-input::-webkit-search-decoration,
+#message-input::-webkit-search-cancel-button,
+#message-input::-webkit-search-results-button,
+#message-input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
 
 .tag-input-row input::placeholder,

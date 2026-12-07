@@ -98,6 +98,8 @@
                   maxlength="24"
                   placeholder="Type an interest and press Enter..."
                   autocomplete="off"
+                  data-form-type="other"
+                  data-lpignore="true"
                 />
                 <button id="add-tag-btn" type="button" class="btn btn-secondary">Add</button>
               </div>
@@ -279,7 +281,7 @@
               <button type="button" class="emoji-option" data-emoji="🎉" aria-label="Party popper">🎉</button>
             </div>
 
-            <form id="chat-form" class="chat-controls" autocomplete="off">
+            <form id="chat-form" class="chat-controls" autocomplete="off" data-form-type="other" data-lpignore="true">
               <button id="next-btn" type="button" class="btn btn-next">
                 Next
               </button>
@@ -297,9 +299,17 @@
               <div class="input-with-icebreaker">
                 <input
                   id="message-input"
-                  type="text"
+                  type="search"
+                  inputmode="text"
                   maxlength="2000"
                   placeholder="Type a message..."
+                  autocomplete="new-password"
+                  autocorrect="on"
+                  autocapitalize="sentences"
+                  spellcheck="true"
+                  enterkeyhint="send"
+                  data-form-type="other"
+                  data-lpignore="true"
                   disabled
                 />
                 <button
