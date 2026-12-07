@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>TextMingle — Anonymous Random Text Chat</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
@@ -283,27 +283,29 @@
               <button id="next-btn" type="button" class="btn btn-next">
                 Next
               </button>
-              <button
-                id="emoji-btn"
-                type="button"
-                class="btn btn-tool"
-                aria-label="Insert emoji"
-                aria-expanded="false"
-                title="Insert emoji"
-                disabled
-              >
-                😊
-              </button>
-              <button
-                id="icebreaker-btn"
-                type="button"
-                class="btn btn-tool"
-                aria-label="Insert random icebreaker question"
-                title="Insert a random icebreaker"
-                disabled
-              >
-                🎲
-              </button>
+              <div class="chat-secondary-tools">
+                <button
+                  id="emoji-btn"
+                  type="button"
+                  class="btn btn-tool"
+                  aria-label="Insert emoji"
+                  aria-expanded="false"
+                  title="Insert emoji"
+                  disabled
+                >
+                  😊
+                </button>
+                <button
+                  id="icebreaker-btn"
+                  type="button"
+                  class="btn btn-tool"
+                  aria-label="Insert random icebreaker question"
+                  title="Insert a random icebreaker"
+                  disabled
+                >
+                  🎲
+                </button>
+              </div>
               <input
                 id="message-input"
                 type="text"
