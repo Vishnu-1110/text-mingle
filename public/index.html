@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextMingle — Anonymous Random Text Chat</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Floating Pastel Ambient Glow Orbs -->
+    <div class="ambient-orbs" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">TM</span>
+        <span class="brand-name">TextMingle</span>
+        <span class="brand-tag">Text Only</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          id="sound-toggle-btn"
+          type="button"
+          class="icon-btn"
+          aria-label="Mute notification sounds"
+          aria-pressed="false"
+          title="Notification sounds: On"
+        >
+          <svg class="icon-bell-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <svg class="icon-bell-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            <path d="M18.63 13A17.89 17.89 0 0 1 18 8" />
+            <path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14" />
+            <path d="M18 8a6 6 0 0 0-9.33-5" />
+            <line x1="1" y1="1" x2="23" y2="23" />
+          </svg>
+        </button>
+
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          class="icon-btn"
+          aria-label="Switch to light mode"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <div class="online-pill" aria-live="polite">
+          <span class="online-dot" aria-hidden="true"></span>
+          <span id="online-count">0</span>
+          <span class="online-label">online</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <main class="main-stage">
+        <!-- Lobby Screen -->
+        <section id="lobby-screen" class="lobby-screen">
+          <div class="lobby-card glass-card">
+            <h1>Talk to strangers, anonymously.</h1>
+            <p class="lobby-subtitle">
+              Pick a few interests to match with someone who shares your vibe, or jump straight into a cozy random chat.
+            </p>
+
+            <div class="interests-panel">
+              <div class="interests-header">
+                <label for="tag-input" class="interests-label">Your Interests (Optional)</label>
+                <span id="tag-counter" class="tag-counter">0 / 10</span>
+              </div>
+
+              <div class="tag-input-row">
+                <input
+                  id="tag-input"
+                  type="text"
+                  maxlength="24"
+                  placeholder="Type an interest and press Enter..."
+                  autocomplete="off"
+                />
+                <button id="add-tag-btn" type="button" class="btn btn-secondary">Add</button>
+              </div>
+
+              <p id="tag-feedback" class="tag-feedback" role="status" aria-live="polite"></p>
+              <div id="tag-list" class="tag-list" aria-label="Selected interests"></div>
+
+              <div class="trending-section">
+                <span class="trending-label">Trending Topics</span>
+                <div id="trending-topics" class="trending-topics" role="group" aria-label="Trending topics">
+                  <button type="button" class="trending-pill" data-tag="gaming">gaming</button>
+                  <button type="button" class="trending-pill" data-tag="movies">movies</button>
+                  <button type="button" class="trending-pill" data-tag="music">music</button>
+                  <button type="button" class="trending-pill" data-tag="coding">coding</button>
+                  <button type="button" class="trending-pill" data-tag="cricket">cricket</button>
+                  <button type="button" class="trending-pill" data-tag="late-night">late-night</button>
+                  <button type="button" class="trending-pill" data-tag="anime">anime</button>
+                  <button type="button" class="trending-pill" data-tag="memes">memes</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rules-gate">
+              <label class="rules-checkbox-label" for="rules-checkbox">
+                <input id="rules-checkbox" type="checkbox" />
+                <span>
+                  I confirm I am 18+ and agree to follow the
+                  <button id="rules-toggle-btn" type="button" class="rules-link-btn">community rules</button>
+                </span>
+              </label>
+              <div id="rules-summary" class="rules-summary hidden">
+                <ul>
+                  <li>Be respectful — harassment, hate speech, and abuse are prohibited.</li>
+                  <li>No spam, scams, or external links (<code>http://</code>, <code>https://</code>, <code>www.</code>).</li>
+                  <li>Never share personal or sensitive information with strangers.</li>
+                </ul>
+              </div>
+              <p id="ban-banner" class="ban-banner hidden" role="alert"></p>
+            </div>
+
+            <button id="start-chat-btn" type="button" class="btn btn-primary btn-large" disabled>
+              Start Text Chat
+            </button>
+            <p class="lobby-note">No account required. Be kind and stay safe.</p>
+          </div>
+        </section>
+
+        <!-- Chat Screen -->
+        <section id="chat-screen" class="chat-screen hidden" aria-hidden="true">
+          <div class="chat-status-bar glass-card">
+            <div id="chat-status" class="chat-status" role="status" aria-live="polite">
+              Looking for a stranger...
+            </div>
+            <div class="chat-status-actions">
+              <span class="shortcut-hint" title="Press Escape twice quickly to skip">Esc &times;2: Skip</span>
+              <button
+                id="report-btn"
+                type="button"
+                class="btn btn-report btn-sm hidden"
+                title="Report stranger and disconnect"
+                aria-label="Report stranger"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                  <line x1="4" y1="22" x2="4" y2="15" />
+                </svg>
+                <span>Report</span>
+              </button>
+              <button id="lobby-btn" type="button" class="btn btn-ghost btn-sm" title="Return to lobby to edit interests">
+                Interests
+              </button>
+            </div>
+          </div>
+
+          <div class="chat-stage glass-card">
+            <div id="messages" class="messages" aria-live="polite"></div>
+
+            <!-- Cute Mascot Searching Scene -->
+            <div id="searching-overlay" class="searching-overlay hidden" aria-live="polite">
+              <div class="mascot-scene" aria-hidden="true">
+                <!-- Coral Chat Blob -->
+                <div class="mascot mascot-left">
+                  <svg viewBox="0 0 88 84" class="mascot-svg">
+                    <defs>
+                      <linearGradient id="coralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ff5e8e" />
+                        <stop offset="100%" stop-color="#ff9966" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M44 6 C66 6 80 20 80 38 C80 56 66 68 44 68 C37 68 30 66 25 63 L12 73 L16 57 C11 52 8 45 8 38 C8 20 22 6 44 6 Z"
+                      fill="url(#coralGrad)"
+                    />
+                    <!-- Cheeks -->
+                    <ellipse cx="27" cy="42" rx="4.5" ry="2.8" fill="#ffd1dc" opacity="0.7" />
+                    <ellipse cx="61" cy="42" rx="4.5" ry="2.8" fill="#ffd1dc" opacity="0.7" />
+                    <!-- Blinking Eyes -->
+                    <g class="mascot-eyes">
+                      <ellipse cx="33" cy="35" rx="3.4" ry="4.2" fill="#2b172c" />
+                      <ellipse cx="55" cy="35" rx="3.4" ry="4.2" fill="#2b172c" />
+                      <circle cx="31.8" cy="33.5" r="1.2" fill="#ffffff" />
+                      <circle cx="53.8" cy="33.5" r="1.2" fill="#ffffff" />
+                    </g>
+                    <!-- Smile -->
+                    <path d="M39 42 Q44 47 49 42" fill="none" stroke="#2b172c" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <!-- Floating Heart & Chat Dots -->
+                <div class="mascot-bridge">
+                  <svg viewBox="0 0 28 26" class="floating-heart">
+                    <path
+                      d="M14 23.5 C14 23.5 3 16.5 3 8.8 C3 5.1 5.9 2.5 9.3 2.5 C11.4 2.5 13.2 3.6 14 5.1 C14.8 3.6 16.6 2.5 18.7 2.5 C22.1 2.5 25 5.1 25 8.8 C25 16.5 14 23.5 14 23.5 Z"
+                      fill="#ff7aa2"
+                    />
+                  </svg>
+                  <div class="bridge-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+
+                <!-- Mint/Lavender Chat Blob -->
+                <div class="mascot mascot-right">
+                  <svg viewBox="0 0 88 84" class="mascot-svg">
+                    <defs>
+                      <linearGradient id="mintLavenderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#8ef0d8" />
+                        <stop offset="100%" stop-color="#c3b1ff" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M44 6 C22 6 8 20 8 38 C8 56 22 68 44 68 C51 68 58 66 63 63 L76 73 L72 57 C77 52 80 45 80 38 C80 20 66 6 44 6 Z"
+                      fill="url(#mintLavenderGrad)"
+                    />
+                    <!-- Cheeks -->
+                    <ellipse cx="27" cy="42" rx="4.5" ry="2.8" fill="#ffb3c6" opacity="0.75" />
+                    <ellipse cx="61" cy="42" rx="4.5" ry="2.8" fill="#ffb3c6" opacity="0.75" />
+                    <!-- Blinking Eyes -->
+                    <g class="mascot-eyes mascot-eyes-delayed">
+                      <ellipse cx="33" cy="35" rx="3.4" ry="4.2" fill="#231936" />
+                      <ellipse cx="55" cy="35" rx="3.4" ry="4.2" fill="#231936" />
+                      <circle cx="31.8" cy="33.5" r="1.2" fill="#ffffff" />
+                      <circle cx="53.8" cy="33.5" r="1.2" fill="#ffffff" />
+                    </g>
+                    <!-- Smile -->
+                    <path d="M39 42 Q44 47 49 42" fill="none" stroke="#231936" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <p id="searching-title" class="searching-title">Scanning for a stranger...</p>
+              <p id="searching-subtitle" class="searching-subtitle">Finding your vibe...</p>
+              <button id="cancel-search-btn" type="button" class="btn btn-cancel-pill">
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <div class="typing-row">
+            <div id="typing-indicator" class="typing-indicator hidden">
+              <span>Stranger is typing</span>
+              <span class="typing-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="chat-controls-wrap">
+            <div id="emoji-picker" class="emoji-picker glass-card hidden" role="dialog" aria-label="Quick emojis">
+              <button type="button" class="emoji-option" data-emoji="😊" aria-label="Smiling face">😊</button>
+              <button type="button" class="emoji-option" data-emoji="😂" aria-label="Laughing face">😂</button>
+              <button type="button" class="emoji-option" data-emoji="🔥" aria-label="Fire">🔥</button>
+              <button type="button" class="emoji-option" data-emoji="❤️" aria-label="Heart">❤️</button>
+              <button type="button" class="emoji-option" data-emoji="👍" aria-label="Thumbs up">👍</button>
+              <button type="button" class="emoji-option" data-emoji="👋" aria-label="Waving hand">👋</button>
+              <button type="button" class="emoji-option" data-emoji="🤔" aria-label="Thinking face">🤔</button>
+              <button type="button" class="emoji-option" data-emoji="🎉" aria-label="Party popper">🎉</button>
+            </div>
+
+            <form id="chat-form" class="chat-controls" autocomplete="off">
+              <button id="next-btn" type="button" class="btn btn-next">
+                Next
+              </button>
+              <button
+                id="emoji-btn"
+                type="button"
+                class="btn btn-tool"
+                aria-label="Insert emoji"
+                aria-expanded="false"
+                title="Insert emoji"
+                disabled
+              >
+                😊
+              </button>
+              <button
+                id="icebreaker-btn"
+                type="button"
+                class="btn btn-tool"
+                aria-label="Insert random icebreaker question"
+                title="Insert a random icebreaker"
+                disabled
+              >
+                🎲
+              </button>
+              <input
+                id="message-input"
+                type="text"
+                maxlength="2000"
+                placeholder="Type a message..."
+                disabled
+              />
+              <button id="send-btn" type="submit" class="btn btn-primary" disabled>
+                Send
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <!-- Desktop Sidebar Ad Slot (Phase 2) -->
+      <aside id="ad-slot" class="ad-slot" aria-label="Sponsored space">
+        <div class="ad-card glass-card">
+          <span class="ad-badge">Sponsored</span>
+          <div class="ad-placeholder">
+            <p class="ad-title">Partner Space</p>
+            <p class="ad-copy">Reserved for Phase 2 display ads or curated affiliate cards.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js" defer></script>
+</body>
+</html>
