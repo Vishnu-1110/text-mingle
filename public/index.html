@@ -143,6 +143,18 @@
             <button id="start-chat-btn" type="button" class="btn btn-primary btn-large" disabled>
               Start Text Chat
             </button>
+            <div class="lobby-actions-row">
+              <button id="share-lobby-btn" type="button" class="btn btn-share-subtle js-share-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+                <span>Invite Friends &middot; Share Link</span>
+              </button>
+            </div>
             <p class="lobby-note">No account required. Be kind and stay safe.</p>
           </div>
         </section>
@@ -254,9 +266,21 @@
 
               <p id="searching-title" class="searching-title">Scanning for a stranger...</p>
               <p id="searching-subtitle" class="searching-subtitle">Finding your vibe...</p>
-              <button id="cancel-search-btn" type="button" class="btn btn-cancel-pill">
-                Cancel
-              </button>
+              <div class="searching-actions">
+                <button id="share-searching-btn" type="button" class="btn btn-share-pill js-share-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                  </svg>
+                  <span>Share Link</span>
+                </button>
+                <button id="cancel-search-btn" type="button" class="btn btn-cancel-pill">
+                  Cancel
+                </button>
+              </div>
             </div>
           </div>
 
@@ -343,6 +367,8 @@
       </aside>
     </div>
   </div>
+
+  <div id="toast-banner" class="toast-banner glass-card hidden" role="status" aria-live="polite"></div>
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/client.js" defer></script>

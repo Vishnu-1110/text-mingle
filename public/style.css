@@ -722,9 +722,50 @@ body {
   background: var(--accent-soft);
 }
 
-.btn-cancel-pill {
+.searching-actions {
   margin-top: 1.05rem;
-  padding: 0.42rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.lobby-actions-row {
+  margin-top: 0.7rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-share-subtle,
+.btn-share-pill {
+  gap: 0.42rem;
+  padding: 0.46rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--chip-text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.btn-share-subtle svg,
+.btn-share-pill svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.btn-share-subtle:hover,
+.btn-share-pill:hover {
+  color: #fff;
+  background: var(--accent-gradient);
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(255, 94, 142, 0.32);
+}
+
+.btn-cancel-pill {
+  padding: 0.46rem 1.15rem;
   border-radius: 999px;
   font-size: 0.84rem;
   font-weight: 600;
@@ -737,6 +778,38 @@ body {
   color: var(--text);
   border-color: var(--accent-border);
   background: var(--accent-soft);
+}
+
+.toast-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 1.35rem;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  border-color: var(--accent-border);
+  box-shadow: 0 12px 30px rgba(10, 5, 20, 0.45);
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  animation: toastIn 0.2s ease-out;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 /* Chat Screen */

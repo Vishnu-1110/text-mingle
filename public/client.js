@@ -7,6 +7,7 @@
   const THEME_STORAGE_KEY = 'textmingle-theme';
   const SOUND_STORAGE_KEY = 'textmingle-muted';
   const RULES_STORAGE_KEY = 'textmingle-rules-accepted';
+  const SHARE_URL = 'https://text-mingle.onrender.com';
 
   const SEARCH_SUBTITLES = [
     'Finding your vibe...',
@@ -75,6 +76,8 @@
   const emojiOptions = Array.from(document.querySelectorAll('.emoji-option'));
   const messageInput = document.getElementById('message-input');
   const sendBtn = document.getElementById('send-btn');
+  const shareButtons = Array.from(document.querySelectorAll('.js-share-btn'));
+  const toastBannerEl = document.getElementById('toast-banner');
 
   // Application State
   const tags = [];
@@ -86,9 +89,69 @@
   let lastIcebreakerIndex = -1;
   let searchSubtitleTimer = null;
   let searchSubtitleIndex = 0;
+  let toastTimer = null;
   let audioCtx = null;
   let isMuted = false;
   let isBanned = false;
+
+  // Toast & Share Link
+  function showToast(message) {
+    toastBannerEl.textContent = message;
+    toastBannerEl.classList.remove('hidden');
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+    }
+    toastTimer = setTimeout(() => {
+      toastBannerEl.classList.add('hidden');
+      toastTimer = null;
+    }, 3000);
+  }
+
+  async function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    if (!ok) {
+      throw new Error('Clipboard copy failed');
+    }
+  }
+
+  async function handleShareClick() {
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: 'TextMingle',
+          text: 'Chat anonymously with strangers on TextMingle!',
+          url: SHARE_URL,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await copyToClipboard(SHARE_URL);
+      showToast('Link copied! Share it to match faster');
+    } catch (_err) {
+      showToast(`Share: ${SHARE_URL}`);
+    }
+  }
+
+  shareButtons.forEach((btn) => {
+    btn.addEventListener('click', handleShareClick);
+  });
 
   // Theme Handling
   function applyTheme(theme) {
